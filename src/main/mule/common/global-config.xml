@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:file="http://www.mulesoft.org/schema/mule/file" xmlns:smb="http://www.mulesoft.org/schema/mule/smb" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/smb http://www.mulesoft.org/schema/mule/smb/current/mule-smb.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="7f2bef4c-f639-4ac8-83b5-86d0b6f16f1c">
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="6a01be46-9ba2-46d1-bfcd-5419b73464e8">
+		<http:request-connection host="90941.restaccept.afas.online" protocol="HTTPS" port="443">
+		</http:request-connection>
+	</http:request-config>
+	<file:config name="File_Config" doc:name="File Config" doc:id="ab6395ce-813c-41d5-ba77-4a563517404c" />
+	<json-logger:config name="JSON_Logger_Config" doc:name="JSON Logger Config" doc:id="a7fe0ec8-0f34-4b11-a3f4-2164542c2233" applicationName="Mane_logger" applicationVersion="versie_1" environment="${mule.env}"/>
+	<smb:config name="SMB_Connector_Config" doc:name="SMB Connector Config" doc:id="1891c9a7-2a01-43d2-bd7d-f581ee5a40dc" >
+		<smb:connection domain="CE-SDXCORP" host="rsfrlb-jarjob3p.rs.sdxcorp.net" share="HR_Feed" username="Mulesoft.nl" password="aUiQ5!+5vY}X'Y8}8bs3_2025" fileAgeUnit="MINUTES" fileAge="2"/>
+	</smb:config>
+	<configuration-properties doc:name="Configuration properties" doc:id="dd867f9e-188c-422b-a6e4-0dfb117642b9" file="Config/${mule.env}.yaml" />
+	<secure-properties:config name="Secure_Properties_Config" doc:name="Secure Properties Config"
+		doc:id="decb1ad2-e9a2-4bf3-9076-ee87c1139edc" file="config/${mule.env}-secure.yaml" key="${mule.key}">
+	</secure-properties:config>
+	<global-property doc:name="Global Property" doc:id="339c1776-dd92-43bb-892f-78c966637c77" name="mule.env" value="local" />
+	<configuration-properties doc:name="Configuration properties" doc:id="f9b4c64c-d557-4937-89d1-f98a0519deed" file="config/${mule.env}.yaml" />
+	<global-property doc:name="Global Property" doc:id="24051322-1e48-48ec-9ad2-497ed100cf9a" name="mule.key" value="teST25%cNk2!New6" />
+</mule>

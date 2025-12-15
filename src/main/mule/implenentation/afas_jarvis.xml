@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:secure-properties="http://www.mulesoft.org/schema/mule/secure-properties" xmlns:tracking="http://www.mulesoft.org/schema/mule/ee/tracking"
+	xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+	xmlns:smb="http://www.mulesoft.org/schema/mule/smb" xmlns:oauth="http://www.mulesoft.org/schema/mule/oauth" xmlns:tls="http://www.mulesoft.org/schema/mule/tls" xmlns:json-logger="http://www.mulesoft.org/schema/mule/json-logger" xmlns:file="http://www.mulesoft.org/schema/mule/file" xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http" xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd
+http://www.mulesoft.org/schema/mule/file http://www.mulesoft.org/schema/mule/file/current/mule-file.xsd
+http://www.mulesoft.org/schema/mule/json-logger http://www.mulesoft.org/schema/mule/json-logger/current/mule-json-logger.xsd
+http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd
+http://www.mulesoft.org/schema/mule/oauth http://www.mulesoft.org/schema/mule/oauth/current/mule-oauth.xsd
+http://www.mulesoft.org/schema/mule/smb http://www.mulesoft.org/schema/mule/smb/current/mule-smb.xsd
+http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd
+http://www.mulesoft.org/schema/mule/ee/tracking http://www.mulesoft.org/schema/mule/ee/tracking/current/mule-tracking-ee.xsd
+http://www.mulesoft.org/schema/mule/secure-properties http://www.mulesoft.org/schema/mule/secure-properties/current/mule-secure-properties.xsd">
+	<flow name="afas_jarvisFlow" doc:id="7073887d-1c83-431f-b1c7-630c2b3514a4" >
+		<scheduler doc:name="Scheduler" doc:id="03691f6a-334d-446e-be0b-6f6e2cc232cc" >
+			<scheduling-strategy >
+				<cron expression="0 0 7,10,13 ? * * *" timeZone="Europe/Amsterdam"/>
+			</scheduling-strategy>
+		</scheduler>
+		<json-logger:logger doc:name="Start flow" doc:id="b9531aeb-c2cb-474a-a734-67d51f97c125" config-ref="JSON_Logger_Config" message="Start flow"/>
+		<flow-ref doc:name="To AFAS_JARVIS Flow" doc:id="ad14b180-654c-4119-9d02-cbabd36a62d2" name="afas_jarvisFlow3"/>
+	</flow>
+	<flow name="afas_jarvisFlow3" doc:id="3251a462-034f-4b07-9f79-4f90c2725fdf" >
+		<http:listener doc:name="Listener to AFAS" doc:id="b9d89208-793d-46a0-8b28-7c49a8686fc6" config-ref="HTTP_Listener_config" path="/AFAStoJARVIS"/>
+		<json-logger:logger doc:name="Start Flow collect AFAS data" doc:id="e9a7554f-f2f4-4e75-9d47-c37c9d577b5a" config-ref="JSON_Logger_Config" message="Collect AFAS dataStart"/>
+		<http:request method="GET" doc:name="Request AFAS data" doc:id="a59d9c6c-693a-4bc6-8cb4-062c6c122953" config-ref="HTTP_Request_configuration" path="/ProfitRestServices/connectors/SDX_Medewerker_functie_Jarvis">
+			<http:headers ><![CDATA[#[output application/java
+---
+{
+	"Authorization" : "AfasToken PHRva2VuPjx2ZXJzaW9uPjE8L3ZlcnNpb24+PGRhdGE+NTg1QTFFM0M2NTYzNEVENkI3RTcwN0I4OUE0RkU5MzE3QjRFQTg3QUQ1NUM0RTEzOTJCRjMxNDBGNjJENTg1QzwvZGF0YT48L3Rva2VuPg=="
+}]]]></http:headers>
+			<http:query-params ><![CDATA[#[output application/java
+---
+{
+	"take" : p('afas.batch.size')
+}]]]></http:query-params>
+		</http:request>
+		<json-logger:logger doc:name="After_Request collect AFAS data" doc:id="2e43ff5b-13d7-4a90-a354-d1a062a542da" config-ref="JSON_Logger_Config" tracePoint="AFTER_REQUEST" message="After_Request collect AFAS data"/>
+		<ee:transform doc:name="Transform Message" doc:id="e797a4e2-dfb4-4c61-b94e-bcef9bb97ca0" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/csv separator = ";"
+
+---
+payload.rows map ((item, index) ->
+{
+	LEGAL_FIRST_NAME: item.LEGAL_FIRST_NAME,
+	LEGAL_LAST_NAME: item.LEGAL_LAST_NAME,
+	COMPANY_ARRIVAL_DATE: item.COMPANY_ARRIVAL_DATE,
+	COMPANY_DEPARTURE_DATE: item.COMPANY_DEPARTURE_DATE,
+	EMPLOYEE_ID: item.EMPLOYEE_ID,
+	COST_CENTER: item.COST_CENTER,
+	COMPANY_NUMBER: payload.COMPANY_Number,
+	DEPARTMENT_NUMBER: item.Department_Number,
+	DEPARTMENT_NAME: item.Department_name,
+	JARVIS_ID_TYPE: item.JARVIS_ID_TYPE,
+	JOB_TITLE: item.JOB_TITLE,
+	LINE_MANAGER: item.LINE_MANAGER,
+	MOBILE_PHONE: item.MOBILE_PHONE
+})]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<json-logger:logger doc:name="After Transformate data" doc:id="261bfef1-66cd-4996-861a-86f8219d35e1" config-ref="JSON_Logger_Config" message="After Transformate data" tracePoint="AFTER_TRANSFORM"/>
+		<smb:file-write doc:name="File Write Tot Share" doc:id="f6efc309-08a9-486a-97d7-ad38cef9c204" config-ref="SMB_Connector_Config" fileName='#["HR-OSS-NL_JARVIS" ++ "-" ++ (now() as String {format: "yyyyMMddHHmm"}) ++ (".CSV")]' dirName="HR-OSS-NL" append="true" customAccessMask="FILE_WRITE_DATA">
+		</smb:file-write>
+		<json-logger:logger doc:name="Conversion form Json to CSV is completed" doc:id="f0ca78e9-4a8b-46ec-94fa-547a2796aa24" config-ref="JSON_Logger_Config" message="Conversion form Json to CSV is completed" tracePoint="END"/>
+	</flow>
+</mule>

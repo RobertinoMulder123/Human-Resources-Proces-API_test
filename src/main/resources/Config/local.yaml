@@ -1,0 +1,55 @@
+AMQ:
+  queues:
+    clientSecret: "![EOqxCl+gxbO/QKxVgYMQJ3uuZcsfbGw+QTbfJo404G+9tVrnKznCyoeriK8Hd4tF]"
+ 
+afas:
+  batch:
+    size: "5000"
+             
+# Email SAPI Configuration
+commonUtilitySAPI:
+  email:
+    enabled: "true"
+    host: "common-utility-sapi-v1-czk7ab.internal-e06utf.irl-e1.eu1.cloudhub.io"
+    port: "443"
+    protocol: "HTTPS"
+    username: "6ec287f5f0264cbeaab280b667b824f8"
+    password: "![T0HjzlEbeJ3XS9bZRgc4r59KgJr5Fp9F9GomqIG0vS+boxOjIBKwYov96jyNsp1W]"
+    basePath: ""
+    responseTimeout: "30000"                               #in milliseconds
+    fromAddress: ""               #fixed value
+    toAddresses: "applicatiebeheer.nl@sodexo.com"       #change the address
+    subject: "ALERT: ${app.name} - ${mule.env}"
+    attachment:
+        name: "Planon PO ACK"                           #change the name
+        type: "application/json"                           #change the type
+    untilSuccessful:   
+        retries: "5"
+        frequency: "60000"                                 #in milliseconds
+        
+                                      
+# AFAS Connector
+sapi:        
+  configuration:
+    url: "HTTPS://90941.restaccept.afas.online/ProfitRestServices/connectors/SDX_Medewerker_functie_Jarvis"
+    #token: login.token="<token><version>1</version><data>B18721B019624B86A7C15190412C6C0B5FC56C7DEC084B0789AB117F71097415</data></token>"
+    
+    host: "dbOI1fhwkz8yUTs+koAVsjyyAy7hLRITUjcPf7HxstY="
+    #Authorization: AfasToken PHRva2VuPjx2ZXJzaW9uPjE8L3ZlcnNpb24+PGRhdGE+NTg1QTFFM0M2NTYzNEVENkI3RTcwN0I4OUE0RkU5MzE3QjRFQTg3QUQ1NUM0RTEzOTJCRjMxNDBGNjJENTg1QzwvZGF0YT48L3Rva2VuPg== 
+    AfasToken:   hK3ZK22khTYk1Tr2/IlVm7cRbx1OWZOSC2440taG13SkeZm2+XvkCcL0NMayymxS5tFJFWS+I2kHq+6lkXZG6y68Q0zykSXtpD7RROuujJbjkGv/iGaDGsMbXCBEkXxSnL9Uie0mCTb2RtgdMjpyGyYx4DLvwRBjBzfJwJsaz+Ctyvurgv6UH0d3mIWHlJQezpIf1ej0U0m4ezvsf7BE4A==
+    
+    
+# netwerk share  
+smb:
+  username: "OfQdRHeNHKcNd6jbqF1j9g=="
+  password: "ZymU5IXjBI75HI6GD3YVBOYXfZV8BG4vZUkDddlqbDw="
+  domain: "moTSlAzDQzeCEoVkurOpQg==" # Enter a Windows domain for the user to log in with.  moTSlAzDQzeCEoVkurOpQg== 
+  host: "V/18kndiNtvp9m+d8Sw/WFUfrXPw73Iu58NpR5Ew4+w=" #V/18kndiNtvp9m+d8Sw/WFUfrXPw73Iu58NpR5Ew4+w=
+  share: "uGkuY2JD3Wzj4VweMTcPhA==" # Name of shared drive folder. uGkuY2JD3Wzj4VweMTcPhA==
+  filename-prefix: "HR-OSS-NL_JARVIS"
+  filename-datetime-format: "ddMMyyyy_hhmmss"
+  timeout: "60" # seconds
+
+http:
+  port: "8081"
+  path: "/*"

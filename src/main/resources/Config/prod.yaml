@@ -1,0 +1,35 @@
+# AMQ configuration
+AMQ:
+  queues:
+    clientSecret: "![EOqxCl+gxbO/QKxVgYMQJ3uuZcsfbGw+QTbfJo404G+9tVrnKznCyoeriK8Hd4tF]"
+
+afas:
+  batch:
+    size: "5000"
+      
+# Email SAPI configuration
+commonUtilitySAPI:
+  email: 
+    username: "![tc+t8UtKuDl4vBLiC4+zxX44D6NpL2mo54zh14CogdxYA+d1yFibgwcCgoupe5fs]"
+    password: "![sG3o7GkvzouOYbRupj8wykFelDHcGYGcBsuMFFYv+TUnkKQ6OQbdlkg2+2YtNblZ]"
+    
+# AFAS Connector
+SAPI:        
+  configuration:
+    URL: "HTTPS://90941.rest.afas.online/ProfitRestServices/connectors/SDX_Medewerker_functie_Jarvis"
+    TOKEN: login.token="sfcquBAMQ7ER4cx9nHrLKT4Jwu3e1iahy+B5GKxKpYZ3Z23REdLROMoxHejEEa6/TIfEOnaleFhu4DsqqPrh0kX6WUBuOVWXajSOcshWy3B8Lf65SF0R61wikjjHHhrXXmH095vPZ+ITxuiW2mhAFjE0S8SC5pfo5S2Hu1jUGxA="
+    Host: "RiJ6iJho7gfA6sQfJSlEey64qdweqTF5+/4kWxGf8kE="
+# netwerk share  
+smb:
+  username: "Mulesoft.nl"
+  password: "ZbsFVipB7YpRIKCt3PN/8YYFkjzbmJ7NKzW4TKyRYW8="
+  domain: "CE-SDXCORP" # Enter a Windows domain for the user to log in with.
+  host: "rsfrlb-jarjob3p.rs.sdxcorp.net"
+  share: "HR_Feed" # Name of shared drive folder.
+  filename-prefix: "HR-OSS-NL_JARVIS"
+  filename-datetime-format: "ddMMyyyy_hhmmss"
+  timeout: "60" # seconds
+  
+http:
+  port: "8081"
+  path: "/*"

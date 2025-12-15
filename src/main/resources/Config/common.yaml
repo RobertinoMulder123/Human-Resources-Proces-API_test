@@ -1,0 +1,23 @@
+# disabledFileds: Indicate which fields should not be logged
+json:     
+    logger:    
+        application:     
+            name: "sf-publisher-template"  # update application name
+            version: "1.0.0"
+        infoPriority:    
+            category: "org.mule.runtime.core.internal.processor.LoggerMessageProcessor"
+            disabledFields: "content" 
+        debugPriority:    
+            category: "org.com.sodexo.nl" 
+            disabledFields: ""
+
+# netwerk share  
+smb:
+  username: "Mulesoft.nl"
+  password: "ZbsFVipB7YpRIKCt3PN/8YYFkjzbmJ7NKzW4TKyRYW8="
+  domain: "CE-SDXCORP" # Enter a Windows domain for the user to log in with.
+  host: "rsfrlb-jarjob3p.rs.sdxcorp.net"
+  share: "HR_Feed" # Name of shared drive folder.
+  filename-prefix: "HR-OSS-NL_JARVIS"
+  filename-datetime-format: "ddMMyyyy_hhmmss"
+  timeout: "60" # seconds
